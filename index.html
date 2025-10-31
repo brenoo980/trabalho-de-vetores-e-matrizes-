@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exemplo de Vetores e Matrizes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #grade {
+      display: grid;
+      grid-template-columns: repeat(5, 50px);
+      grid-template-rows: repeat(5, 50px);
+      gap: 5px;
+    }
+    .celula {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vetores e Matrizes em JavaScript</h1>
+  <div id="grade"></div>
+
+  <script>
+    // --- Vetor de cores ---
+    const cores = ["#FF5733", "#33FF57", "#3357FF", "#F3FF33", "#FF33F6", "#33FFF3"];
+
+    // --- Criando uma matriz 5x5 ---
+    const linhas = 5;
+    const colunas = 5;
+    const matriz = [];
+
+    for (let i = 0; i < linhas; i++) {
+      const linha = [];
+      for (let j = 0; j < colunas; j++) {
+        // Escolhe uma cor aleatória do vetor de cores
+        const corAleatoria = cores[Math.floor(Math.random() * cores.length)];
+        linha.push(corAleatoria);
+      }
+      matriz.push(linha);
+    }
+
+    // --- Renderizando visualmente a matriz ---
+    const grade = document.getElementById("grade");
+
+    matriz.forEach((linha, i) => {
+      linha.forEach((cor, j) => {
+        const celula = document.createElement("div");
+        celula.classList.add("celula");
+        celula.style.backgroundColor = cor;
+        celula.innerText = `${i},${j}`;
+        grade.appendChild(celula);
+      });
+    });
+
+    console.log("Matriz gerada:", matriz);
+  </script>
+</body>
+</html>
